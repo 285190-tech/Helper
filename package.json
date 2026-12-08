@@ -1,0 +1,40 @@
+{
+  "name": "helper",
+  "version": "0.1.0",
+  "description": "Helper — a browser-side object graph explorer (\"Dex for the web\"). Browse, search, inspect and edit a live object graph from a Dex-style three-pane window, alongside the injection watcher.",
+  "license": "GPL-3.0-or-later",
+  "type": "module",
+  "main": "dist/helper.esm.js",
+  "module": "dist/helper.esm.js",
+  "unpkg": "dist/helper.min.js",
+  "jsdelivr": "dist/helper.min.js",
+  "exports": {
+    ".": "./dist/helper.esm.js",
+    "./integration/injection": "./src/integration/injection.js",
+    "./tree": "./src/tree.js"
+  },
+  "files": [
+    "dist",
+    "src"
+  ],
+  "scripts": {
+    "build": "node build.js",
+    "test": "node --test test/*.test.js",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "verify:dist": "node scripts/verify-dist.mjs",
+    "verify:readme": "node scripts/verify-readme.mjs",
+    "smoke": "node scripts/smoke.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "eslint": "^9.0.0",
+    "globals": "^17.15.0",
+    "jsdom": "^26.0.0",
+    "prettier": "^3.0.0"
+  }
+}

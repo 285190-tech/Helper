@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Helper — object graph demo</title>
+    <style>
+      body {
+        max-width: 56rem;
+        margin: 3rem auto;
+        padding: 0 1rem;
+        color: #e6edf3;
+        background: #0d1117;
+        font:
+          16px/1.6 system-ui,
+          sans-serif;
+      }
+      code {
+        color: #79c0ff;
+      }
+      .card {
+        border: 1px solid #30363d;
+        border-radius: 8px;
+        padding: 1rem 1.25rem;
+        background: #161b22;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Helper demo</h1>
+    <section class="card">
+      <p>
+        The Helper explorer should be open. Try searching for <code>kind=number value&gt;10</code>,
+        selecting a value, or editing a primitive.
+      </p>
+      <p>This page exposes a sample object graph at <code>window.demoGame</code>.</p>
+    </section>
+    <script>
+      window.demoGame = {
+        player: { name: 'Ada', level: 12, online: true, inventory: ['map', 'key', 'compass'] },
+        upgrades: { bakery: { level: 8, price: 125 }, observatory: { level: 2, price: 900 } },
+        settings: { theme: 'night', sound: false },
+      };
+    </script>
+    <script type="module">
+      import { createExplorer } from '../dist/helper.esm.js';
+      const explorer = createExplorer({ root: window.demoGame, rootName: 'demoGame' });
+      explorer.mount();
+      window.demoExplorer = explorer;
+    </script>
+  </body>
+</html>
